@@ -1,0 +1,60 @@
+{
+  "name": "@qiubit/react",
+  "version": "0.2.0",
+  "description": "Connect Qiubit button and hooks for React.",
+  "license": "MIT",
+  "author": "Qiubit",
+  "homepage": "https://qiubitwallet.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QiubitLabs/Qiubit-sdk.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/QiubitLabs/Qiubit-sdk/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "rm -rf dist && pnpm build",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "@qiubit/wallet-sdk": "^0.2.0"
+  },
+  "devDependencies": {
+    "@qiubit/wallet-sdk": "workspace:*",
+    "@types/react": "^19",
+    "react": "^19",
+    "typescript": "5.7.3",
+    "@types/react-dom": "^19",
+    "react-dom": "^19",
+    "jsdom": "^30.0.1",
+    "vitest": "^2.1.8"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

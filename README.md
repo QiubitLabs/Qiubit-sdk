@@ -1,70 +1,54 @@
-# Qiubit Developer Ecosystem
+# Qiubit SDK
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="150">
-        <img src="./public/qiubit-logo.svg" alt="Qiubit Wallet" width="100" />
-        <br />
-        <b>Qiubit Wallet</b>
-      </td>
-      <td align="center" width="50">
-        <h1>for</h1>
-      </td>
-      <td align="center" width="150">
-        <img src="./public/octra-icon.svg" alt="Octra Network" width="100" />
-        <br />
-        <b>Octra Network</b>
-      </td>
-    </tr>
-  </table>
-</div>
+Connect your dApp to the [Qiubit wallet](https://qiubitwallet.com) on Octra,
+EVM chains, Solana and Sui.
 
-<div align="center">
-  <h3>Official SDKs & Libraries</h3>
-</div>
-
-Welcome to the **Qiubit** SDK monorepo. This folder contains all the necessary tools for developers to build decentralized applications (dApps) on the Octra Network.
-
----
-
-## 📦 Available Packages
-
-| Package | Version | Description |
-| :--- | :--- | :--- |
-| **[`wallet-provider`](./octra-wallet-provider)** | v1.0.0 | **Standard Connection Kit.** The easiest way to connect dApps to Qiubit Wallet. Provides a unified `window.octra` bridge for all frameworks. |
-| **[`octra-sdk`](./octra-sdk)** | v0.2.0 | The core JavaScript/TypeScript SDK for connecting dApps to Octra Wallet. Use this for standard JS frameworks (Vue, Svelte, Angular). |
-| **[`octra-react`](./octra-react)** | v0.1.0 | A collection of React Hooks (`useConnect`, `useAccount`) and pre-styled UI components (`<ConnectButton />`) for rapid dApp development. |
-| **[`octra-core`](./octra-core)** | v1.0.0 | The low-level cryptographic engine. Contains `Keyring`, `Vault`, and `Transaction` modules. Use this if you are building your own wallet app. |
-
----
-
-## 🚀 Quick Start (Installation)
-
-### Option 1: Install from GitHub
-You can install specific packages directly into your project:
+![Connecting to Octra, copying the address and disconnecting](docs/connect.gif)
 
 ```bash
-# Install SDK
-npm install github:QiubitLabs/Qiubit-sdk#main:packages/octra-sdk
-
-# Install React Hooks
-npm install github:QiubitLabs/Qiubit-sdk#main:packages/octra-react
+npm install @qiubit/react @qiubit/wallet-sdk
 ```
 
-### Option 2: Local Development
-If you have cloned this repo locally:
+```tsx
+import { ConnectQiubit } from "@qiubit/react";
+import "@qiubit/react/styles.css";
+
+<ConnectQiubit chain={["octra", "evm"]} appName="My dApp" />
+```
+
+| Package | Use it for |
+|---|---|
+| [`@qiubit/wallet-sdk`](packages/sdk) | Detecting, connecting and signing, with any framework |
+| [`@qiubit/react`](packages/react) | The connect button, and the hook behind it |
+| [`@qiubit/adapters`](packages/adapters) | An Octra adapter and a named wagmi connector |
+
+wagmi, viem, RainbowKit, Solana wallet-adapter and Sui dApp Kit already find
+Qiubit without any of these.
+
+## Examples
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dapp-dark.png">
+  <img src="docs/dapp-light.png" alt="The example dApp: a network menu, and the connect button on light, dark and branded backgrounds" width="760">
+</picture>
+
+- [`examples/starter`](examples/starter): the smallest app that connects.
+- [`examples/dapp`](examples/dapp): every network, signing, and the button on
+  light, dark and branded backgrounds.
+
+## Working on it
 
 ```bash
-cd my-dapp
-npm install /path/to/Qiubit-sdk/packages/octra-sdk
+pnpm install
+pnpm build
+pnpm test
+pnpm dapp # the example dApp, on http://localhost:5173
 ```
 
----
+The January 2026 packages (`octra-sdk`, `octra-react`, `octra-core`,
+`octra-wallet-provider`) are replaced by these. Their code is in
+[commit a664c66](https://github.com/QiubitLabs/Qiubit-sdk/tree/a664c66).
 
-<div align="center">
-  <p>Maintained by the <b>Qiubit Labs</b></p>
-  <a href="https://x.com/qiubitlabs">
-    <img src="https://img.shields.io/badge/X-QiubitLabs-black.svg?logo=x" alt="X (Twitter)" />
-  </a>
-</div>
+Full documentation: https://qiubitwallet.com/developers
+
+MIT licensed.

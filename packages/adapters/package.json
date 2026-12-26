@@ -1,0 +1,63 @@
+{
+  "name": "@qiubit/adapters",
+  "version": "0.2.0",
+  "description": "Octra adapter and wagmi connector for the Qiubit wallet.",
+  "license": "MIT",
+  "author": "Qiubit",
+  "homepage": "https://qiubitwallet.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QiubitLabs/Qiubit-sdk.git",
+    "directory": "packages/adapters"
+  },
+  "bugs": {
+    "url": "https://github.com/QiubitLabs/Qiubit-sdk/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./wagmi": {
+      "types": "./dist/wagmi.d.ts",
+      "import": "./dist/wagmi.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "rm -rf dist && pnpm build",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@qiubit/wallet-sdk": "^0.2.0",
+    "@wagmi/core": ">=2"
+  },
+  "devDependencies": {
+    "@qiubit/wallet-sdk": "workspace:*",
+    "typescript": "5.7.3",
+    "@wagmi/core": "^3.6.10",
+    "viem": "^2",
+    "jsdom": "^30.0.1",
+    "vitest": "^2.1.8"
+  },
+  "sideEffects": false,
+  "peerDependenciesMeta": {
+    "@wagmi/core": {
+      "optional": true
+    }
+  }
+}

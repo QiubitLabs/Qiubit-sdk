@@ -1,0 +1,58 @@
+{
+  "name": "@qiubit/wallet-sdk",
+  "version": "0.2.0",
+  "description": "Detect and connect to the Qiubit wallet across EVM, Octra, Solana and Sui.",
+  "license": "MIT",
+  "author": "Qiubit",
+  "homepage": "https://qiubitwallet.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QiubitLabs/Qiubit-sdk.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/QiubitLabs/Qiubit-sdk/issues"
+  },
+  "keywords": [
+    "qiubit",
+    "wallet",
+    "web3",
+    "eip-1193",
+    "eip-6963",
+    "octra",
+    "solana",
+    "sui"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "rm -rf dist && pnpm build"
+  },
+  "devDependencies": {
+    "jsdom": "^30.0.1",
+    "typescript": "5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
